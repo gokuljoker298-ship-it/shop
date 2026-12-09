@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopEasy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <button class="brand link" data-view="shop">ShopEasy</button>
+    <nav>
+      <button class="link" data-view="shop">Shop</button>
+      <button class="link" data-view="cart">Cart (<span id="cart-count">0</span>)</button>
+      <button class="link" data-view="orders" id="nav-orders" hidden>My orders</button>
+      <button class="link" data-view="admin" id="nav-admin" hidden>Admin</button>
+      <button class="link" data-view="auth" id="nav-login">Log in</button>
+      <button class="link" id="nav-logout" hidden>Log out</button>
+    </nav>
+  </header>
+  <p id="toast" class="msg" role="status"></p>
+  <main>
+    <section id="v-shop">
+      <h1>Products</h1>
+      <input id="search" type="search" placeholder="Search products" aria-label="Search products">
+      <div id="products" class="grid"></div>
+    </section>
+
+    <section id="v-cart" hidden>
+      <h1>Your cart</h1>
+      <div id="cart-items"></div>
+      <form id="checkout" hidden>
+        <label>Delivery address <textarea name="address" rows="3" required maxlength="300"></textarea></label>
+        <p class="muted">Demo store: no real payment is taken.</p>
+        <button class="btn">Place order</button>
+      </form>
+    </section>
+
+    <section id="v-auth" hidden>
+      <h1 id="auth-title">Log in</h1>
+      <form id="auth-form">
+        <label id="name-row" hidden>Name <input name="name" autocomplete="name"></label>
+        <label>Email <input name="email" type="email" required autocomplete="email"></label>
+        <label>Password <input name="password" type="password" required minlength="6" autocomplete="current-password"></label>
+        <button class="btn" id="auth-submit">Log in</button>
+      </form>
+      <p><span id="switch-text">No account?</span> <button id="switch" class="link">Register</button></p>
+    </section>
+
+    <section id="v-orders" hidden><h1>My orders</h1><div id="my-orders"></div></section>
+
+    <section id="v-admin" hidden>
+      <h1>Admin</h1>
+      <h2>Add or edit a product</h2>
+      <form id="product-form" class="inline">
+        <input type="hidden" name="id">
+        <input name="name" placeholder="Name" required maxlength="120">
+        <input name="price" type="number" min="0" step="0.01" placeholder="Price" required>
+        <input name="stock" type="number" min="0" step="1" placeholder="Stock" required>
+        <input name="image" placeholder="Image link (optional)">
+        <input name="description" placeholder="Description" maxlength="1000">
+        <button class="btn">Save product</button>
+      </form>
+      <h2>Products</h2><div id="admin-products"></div>
+      <h2>All orders</h2><div id="admin-orders"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

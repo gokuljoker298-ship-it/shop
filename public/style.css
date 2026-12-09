@@ -1,0 +1,29 @@
+:root { --bg:#eef2ef; --ink:#14213d; --muted:#55627a; --accent:#2a6f97; --mark:#f2c14e; --card:#fff; --line:#cfd8d3; --err:#b42318; --ok:#1a6b3a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:400 1rem/1.55 "IBM Plex Sans", system-ui, sans-serif; }
+h1, h2, .brand { font-family:"Bricolage Grotesque", system-ui, sans-serif; line-height:1.1; }
+h1 { font-size:2rem; margin:0 0 1rem; } h2 { font-size:1.2rem; margin:1.8rem 0 .6rem; }
+:focus-visible { outline:3px solid var(--mark); outline-offset:2px; }
+.nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.6rem; padding:.8rem clamp(1rem,5vw,3rem); border-bottom:1px solid var(--line); }
+.nav nav { display:flex; flex-wrap:wrap; gap:1rem; }
+.brand { font-weight:800; font-size:1.35rem; text-decoration:none; color:var(--ink); }
+.link { background:none; border:0; font:inherit; color:var(--accent); cursor:pointer; padding:0; text-decoration:underline; }
+.nav .link { color:var(--ink); font-weight:500; text-decoration:none; } .nav .link:hover { text-decoration:underline; text-decoration-color:var(--mark); text-decoration-thickness:3px; }
+main { max-width:68rem; margin:0 auto; padding:1.5rem clamp(1rem,5vw,2rem) 4rem; }
+.msg { margin:0; padding:0 clamp(1rem,5vw,3rem); min-height:1.6em; } .msg.error { color:var(--err); } .msg.ok { color:var(--ok); }
+.muted { color:var(--muted); }
+form { display:grid; gap:.9rem; max-width:26rem; } form.inline { max-width:none; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); align-items:end; }
+label { display:grid; gap:.3rem; font-weight:500; }
+input, textarea, select { font:inherit; padding:.6rem .7rem; border:1px solid var(--muted); border-radius:6px; background:#fff; color:var(--ink); }
+.btn { background:var(--ink); color:#fff; border:0; padding:.7rem 1.2rem; border-radius:6px; font:500 1rem "IBM Plex Sans",sans-serif; cursor:pointer; justify-self:start; }
+.btn:hover { background:var(--accent); } .btn:disabled { opacity:.6; }
+#search { width:100%; max-width:24rem; margin-bottom:1.2rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(14rem,1fr)); gap:1.1rem; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1rem; display:grid; gap:.5rem; align-content:start; }
+.card h3 { margin:0; font-size:1.1rem; } .card p { margin:0; color:var(--muted); font-size:.95rem; }
+.ph, .card img { width:100%; aspect-ratio:4/3; border-radius:6px; object-fit:cover; }
+.ph { display:grid; place-items:center; background:var(--mark); font:800 3rem "Bricolage Grotesque",sans-serif; }
+.price { font-weight:500; font-size:1.15rem; }
+.row { display:flex; flex-wrap:wrap; gap:.8rem; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.7rem .9rem; margin-bottom:.6rem; }
+.row .grow { flex:1 1 12rem; } .row input[type=number] { width:5rem; }
+@media (max-width:600px) { .nav nav { gap:.7rem; font-size:.95rem; } }
